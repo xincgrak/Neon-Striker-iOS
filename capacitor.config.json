@@ -1,0 +1,13 @@
+{
+  "appId": "com.xincgrak.neonstriker",
+  "appName": "Neon Striker",
+  "webDir": "dist",
+  "backgroundColor": "#090D16",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "backgroundColor": "#090D16",
+    "preferredContentMode": "mobile"
+  }
+}

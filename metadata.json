@@ -1,0 +1,6 @@
+{
+  "name": "Neon Striker",
+  "description": "A tactical top-down arcade shooter for iOS & web featuring dual currencies (coins & gems), 34 weapons with distinct physics and recoil patterns, upgradeable gun and pilot stats, stages, fortune wheel, room editor, and twin-stick touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
