@@ -1,0 +1,56 @@
+workflows:
+  neon-striker-unsigned-ipa:
+    name: Build Native Neon Striker (.ipa)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Show Xcode version
+        script: xcodebuild -version
+
+      - name: Install XcodeGen
+        script: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate NeonStriker.xcodeproj from project.yml
+        script: |
+          set -euo pipefail
+          cd ios-native
+          xcodegen generate
+          ls -la
+
+      - name: Build unsigned native iOS app
+        script: |
+          set -euo pipefail
+          xcodebuild \
+            -project ios-native/NeonStriker.xcodeproj \
+            -scheme NeonStriker \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO \
+            build
+
+      - name: Package unsigned IPA
+        script: |
+          set -euo pipefail
+          mkdir -p build/package/Payload
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/Neon Striker.app"
+          if [ ! -d "$APP_PATH" ]; then
+            APP_PATH=$(find build/DerivedData/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          fi
+          test -d "$APP_PATH"
+          cp -R "$APP_PATH" build/package/Payload/
+          (cd build/package && zip -qr ../NeonStriker-unsigned.ipa Payload)
+          ls -lh build/NeonStriker-unsigned.ipa
+
+    artifacts:
+      - build/NeonStriker-unsigned.ipa
