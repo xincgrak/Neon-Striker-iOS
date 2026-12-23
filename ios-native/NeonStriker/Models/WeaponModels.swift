@@ -104,6 +104,6 @@ enum WeaponCatalog {
         WeaponSpec(id: "ranged_shooter", name: "Ranged Shooter", subtitle: "Fires invisible high-speed bullets and angled electronic waves", category: .SUPER_SPECIAL, tier: .SUPER_SPECIAL, currency: .GEMS, unlockCost: 0, accentHex: "#FACC15", physicsType: .RANGED_WAVE_INVISIBLE, recoilPattern: .HEAVY_SNAP, baseFireRate: 5.4, fireRatePerLevel: 0.5, baseMagSize: 30, magSizePerLevel: 4, baseDamage: 128.0, damagePerLevel: 26.0, baseReloadSec: 1.55, reloadReductionPerLevel: 0.11, spreadDegrees: 2.0, bulletSpeed: 1580.0, bulletDrag: 0.0, bulletRadius: 8.0, pellets: 1, burstCount: 1, pierceCount: 3, bounceCount: 0, splashRadius: 80.0, homingStrength: 0.0, knockback: 180.0, recoilKickDegrees: 3.2, recoilRecoveryRate: 18.0, baseUpgradeCoinCost: 355, baseUpgradeGemCost: 0),
     ]
     static func byId(_ id: String) -> WeaponSpec {
-        all.first(where: { /usr/bin/sh.id == id }) ?? all[0]
+        all.first(where: { $0.id == id }) ?? all[0]
     }
 }

@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import Network
 
@@ -184,7 +185,9 @@ final class LanMultiplayerManager: ObservableObject {
                 }
             }
             if !isComplete && error == nil {
-                self?.receiveLoop(on: conn)
+                Task { @MainActor in
+                    self?.receiveLoop(on: conn)
+                }
             }
         }
     }

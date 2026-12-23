@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 struct CombatView: View {
@@ -370,7 +371,7 @@ struct CombatView: View {
 
                     HStack(spacing: 8) {
                         ActionButton(icon: "bolt.fill", label: "BOOST", color: engine.stamina >= engine.boostCost ? .staminaSky : .textMuted) {
-                            engine.triggerDash(moveX: moveVec.dx, moveY: moveVec.dy)
+                            engine.triggerDash(moveX: Double(moveVec.dx), moveY: Double(moveVec.dy))
                         }
                         ActionButton(
                             icon: engine.overdriveUnlocked ? "sparkles" : "lock.fill",
@@ -462,7 +463,7 @@ struct CombatView: View {
             }
         }
         .onReceive(timer) { _ in
-            engine.step(dtRaw: 1.0 / 60.0, moveX: moveVec.dx, moveY: moveVec.dy, aimX: aimVec.dx, aimY: aimVec.dy, firing: isFiring)
+            engine.step(dtRaw: 1.0 / 60.0, moveX: Double(moveVec.dx), moveY: Double(moveVec.dy), aimX: Double(aimVec.dx), aimY: Double(aimVec.dy), firing: isFiring)
             if engine.isFinished && !reported {
                 reported = true
                 store.applyCombatResult(engine.summary())
